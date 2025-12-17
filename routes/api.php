@@ -16,10 +16,17 @@ Route::middleware(['auth:api'])->group(function () {
     Route::get('/events', [EventController::class, 'index']);
     Route::get('/events/{id}', [EventController::class, 'show']);
     Route::post('/events', [EventController::class, 'store']);
+    Route::put('/events/{id}', [EventController::class, 'update']);
 
     Route::post('/orders', [OrderController::class, 'store']);
     Route::get('/my-orders', [OrderController::class, 'myOrders']);
 
 });
 
+Route::middleware('auth:api')->put('/events/{id}', [EventController::class, 'update']);
 Route::post('/webhook/xendit', [WebhookController::class, 'handle']);
+
+Route::middleware('auth:api')->group(function () {
+    Route::delete('/events/{id}', [eventController::class, 'destroy']);
+});
+

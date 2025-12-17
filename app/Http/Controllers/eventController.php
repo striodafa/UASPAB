@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use Illuminate\Http\Request;
 
-class eventController extends Controller
+class EventController extends Controller
 {
     public function index()
     {
@@ -30,4 +30,33 @@ class eventController extends Controller
         $event = Event::findOrFail($id);
         return response()->json($event);
     }
+
+    // ✅ METHOD UPDATE
+    public function update(Request $request, $id)
+    {
+        $event = Event::findOrFail($id);
+
+        $request->validate([
+            'title' => 'sometimes|required|string',
+            'description' => 'sometimes|required|string',
+            'price' => 'sometimes|required|integer',
+            'date' => 'sometimes|required|date',
+        ]);
+
+        $event->update($request->all());
+
+        return response()->json([
+            'message' => 'Event updated successfully',
+            'event' => $event
+        ]);
+    }
+    public function destroy($id)
+{
+    $event = Event::findOrFail($id);
+    $event->delete();
+
+    return response()->json([
+        'message' => 'Event berhasil dihapus'
+    ]);
+}
 }
